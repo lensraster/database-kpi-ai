@@ -1,0 +1,74 @@
+erDiagram
+    Faculties ||--o{ Departments : "має"
+    Faculties ||--o{ GroupsTable : "має"
+    GroupsTable ||--o{ Students : "навчаються"
+    Departments ||--o{ Teachers : "працюють"
+    Students ||--o{ Grades : "отримують"
+    Subjects ||--o{ Grades : "з"
+    Teachers ||--o{ Grades : "виставляє"
+    Teachers ||--o{ Workload : "навантаження"
+    Subjects ||--o{ Workload : "дисципліна"
+    Students ||--o{ DiplomaWorks : "виконує"
+    Teachers ||--o{ DiplomaWorks : "керує"
+    Grades ||..o{ Grades_Audit : "аудит"
+
+    Faculties {
+        int faculty_id PK
+        varchar faculty_name
+    }
+    Departments {
+        int department_id PK
+        int faculty_id FK
+        varchar department_name
+    }
+    GroupsTable {
+        int group_id PK
+        int faculty_id FK
+        varchar group_name
+        int course
+    }
+    Students {
+        int student_id PK
+        int group_id FK
+        varchar surname
+        varchar name
+        decimal scholarship
+    }
+    Teachers {
+        int teacher_id PK
+        int department_id FK
+        varchar category
+        decimal salary
+    }
+    Subjects {
+        int subject_id PK
+        varchar subject_name
+        int hours
+    }
+    Grades {
+        int grade_id PK
+        int student_id FK
+        int subject_id FK
+        int teacher_id FK
+        int grade
+        int semester
+    }
+    Workload {
+        int workload_id PK
+        int teacher_id FK
+        int subject_id FK
+        int hours
+        varchar academic_year
+    }
+    DiplomaWorks {
+        int diploma_id PK
+        int student_id FK
+        int teacher_id FK
+        varchar topic
+    }
+    Grades_Audit {
+        int audit_id PK
+        int grade_id
+        int old_grade
+        int new_grade
+    }

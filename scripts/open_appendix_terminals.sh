@@ -88,7 +88,10 @@ write_query_script "${QUERIES_DIR}/appendix_25.sh" "25" "Тригер log_grade_
   "SHOW CREATE TRIGGER log_grade_update;"
 
 for script in "${QUERIES_DIR}"/appendix_*.sh; do
-  osascript -e "tell application \"Terminal\" to do script \"${script}\""
+  # Запуск у фоні, щоб osascript не чекав exec bash у кожному вікні
+  osascript -e "tell application \"Terminal\" to do script \"bash '${script}'\"" &
+  sleep 0.4
 done
+wait
 
 echo "Відкрито 14 терміналів із запитами з додатків."
